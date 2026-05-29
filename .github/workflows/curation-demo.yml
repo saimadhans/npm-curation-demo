@@ -1,0 +1,49 @@
+name: "JFrog Curation Demo - npm"
+
+# Demonstrates JFrog Curation blocking vulnerable packages.
+# This job is EXPECTED TO FAIL while a Curation policy blocks high-CVSS
+# packages on the `sai-sai-npm-remote` curated remote. That failure is the
+# point of the demo — the supply chain is stopped before the bad packages
+# ever land in the build.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  curation-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup JFrog CLI
+        uses: jfrog/setup-jfrog-cli@v4
+        env:
+          # Set JF_URL as a repo/org variable (e.g. https://solenglatest.jfrog.io)
+          JF_URL: ${{ vars.JF_URL }}
+          # Set JF_ACCESS_TOKEN as a repo/org secret
+          JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}
+
+      - name: Ping Artifactory
+        run: jf rt ping
+
+      - name: Configure npm to resolve from the curated remote
+        run: jf npm-config --repo-resolve=sai-sai-npm-remote
+
+      # OPTIONAL pre-check: lists exactly which packages/versions Curation blocks
+      # and why, without attempting a full install. Comment out if you only want
+      # the install step to demonstrate the gate.
+      - name: Curation audit (report blocked packages)
+        run: jf curation-audit
+
+      - name: Install dependencies (Curation blocks high-CVSS packages -> 403)
+        run: jf npm install
