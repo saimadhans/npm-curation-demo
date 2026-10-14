@@ -1,0 +1,22 @@
+stages:
+  - security
+
+# Frogbot scans the merge request, comments new vulnerabilities on it,
+# and fails the job (JF_FAIL defaults to true) so the MR cannot be merged.
+frogbot-scan-mr:
+  stage: security
+  image: node:20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    JF_GIT_PROVIDER: gitlab
+    JF_GIT_OWNER: $CI_PROJECT_NAMESPACE
+    JF_GIT_REPO: $CI_PROJECT_NAME
+    JF_GIT_PULL_REQUEST_ID: $CI_MERGE_REQUEST_IID
+    JF_GIT_BASE_BRANCH: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    JF_FAIL: "TRUE"
+    # Resolve with public npm; the demo .npmrc (Curation remote) is not used in this repo.
+    # JF_URL, JF_ACCESS_TOKEN and JF_GIT_TOKEN come from CI/CD variables.
+  script:
+    - curl -fLg "https://releases.jfrog.io/artifactory/frogbot/v2/[RELEASE]/getFrogbot.sh" | sh
+    - ./frogbot scan-pull-request
