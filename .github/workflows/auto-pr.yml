@@ -47,6 +47,7 @@ jobs:
           JF_FIX_VERSION: ${{ github.event.inputs.fix-version || github.event.client_payload.fix_version }}
         with:
           command: auto-pr
+          version: 3.6.0
           component-name: ${{ github.event.inputs.component-name || github.event.client_payload.component_name || github.event.client_payload.component-name || github.event.client_payload.componentName }}
           affected-version: ${{ github.event.inputs.affected-version || github.event.client_payload.affected_version || github.event.client_payload.affected-version || github.event.client_payload.affectedVersion }}
           fix-version: ${{ github.event.inputs.fix-version || github.event.client_payload.fix_version || github.event.client_payload.fix-version || github.event.client_payload.fixVersion }}
