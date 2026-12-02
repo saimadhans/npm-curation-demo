@@ -1,6 +1,6 @@
 {
   "name": "curation-demo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sample app that intentionally pulls known-vulnerable npm packages to demo JFrog Curation blocking by CVSS policy",
   "main": "index.js",
   "scripts": {
@@ -13,5 +13,17 @@
     "moment": "2.29.1",
     "jquery": "3.3.1",
     "minimist": "1.2.0"
-  }
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "bundleDependencies": [
+    "lodash",
+    "handlebars",
+    "axios",
+    "moment",
+    "jquery",
+    "minimist"
+  ]
 }
