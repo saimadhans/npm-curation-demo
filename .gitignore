@@ -4,3 +4,7 @@ package-lock.json
 policies.json
 .jfrog/
 .github/copilot-instructions.md
+auth.json
+vendor/
+composer.lock
+.boost/

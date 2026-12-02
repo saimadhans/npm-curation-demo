@@ -1,12 +1,17 @@
 {
   "name": "curation-demo",
   "version": "1.0.0",
-  "description": "Sample app used to demo JFrog Frogbot catching vulnerable npm dependencies on merge requests",
+  "description": "Sample app that intentionally pulls known-vulnerable npm packages to demo JFrog Curation blocking by CVSS policy",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
   "dependencies": {
-    "lodash": "4.17.21"
+    "lodash": "4.17.4",
+    "handlebars": "4.0.11",
+    "axios": "0.21.1",
+    "moment": "2.29.1",
+    "jquery": "3.3.1",
+    "minimist": "1.2.0"
   }
 }
