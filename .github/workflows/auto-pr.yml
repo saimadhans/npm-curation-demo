@@ -42,6 +42,9 @@ jobs:
           JF_URL: ${{ secrets.JF_URL }}
           JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}
           JF_GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JF_COMPONENT_NAME: ${{ github.event.inputs.component-name || github.event.client_payload.component_name }}
+          JF_AFFECTED_VERSION: ${{ github.event.inputs.affected-version || github.event.client_payload.affected_version }}
+          JF_FIX_VERSION: ${{ github.event.inputs.fix-version || github.event.client_payload.fix_version }}
         with:
           command: auto-pr
           component-name: ${{ github.event.inputs.component-name || github.event.client_payload.component_name || github.event.client_payload.component-name || github.event.client_payload.componentName }}
