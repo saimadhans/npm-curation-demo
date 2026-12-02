@@ -29,7 +29,9 @@ jobs:
       - name: Show dispatch payload (debug)
         env:
           PAYLOAD: ${{ toJSON(github.event.client_payload) }}
-        run: echo "$PAYLOAD"
+        run: |
+          echo "$PAYLOAD"
+          echo "::notice title=dispatch-payload::$(echo "$PAYLOAD" | tr '\n' ' ')"
 
       - uses: actions/checkout@v7
         with:
