@@ -44,7 +44,7 @@ jobs:
           node-version: 20
 
       - name: Install npm dependencies for Frogbot's dependency tree
-        run: npm install --ignore-scripts --no-audit --no-fund --no-package-lock --registry https://registry.npmjs.org/
+        run: npm install --ignore-scripts --no-audit --no-fund --registry https://registry.npmjs.org/
 
       # WORKAROUND: Frogbot (v3.6.0 .. master) calls SanitizeEnv() which unsets every JF_* env var
       # before `auto-pr` reads JF_COMPONENT_NAME / JF_AFFECTED_VERSION / JF_FIX_VERSION, so the
